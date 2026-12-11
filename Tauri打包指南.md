@@ -2,6 +2,31 @@
 注意:如果总是卡住:需要:pkill -f GradleDaemon 彻底关闭之前的服务,否则出现错误
 > 可直接复制到其他 Tauri v2 项目使用的通用指南。命令假设使用 bun,把 `bun` 换成 `npm run` / `pnpm` 同样适用。
 
+## 0.缓存清理说明
+### tauri构建清理说明: android构建说明(其他的蕾丝)
+
+常用清理方式参考
+
+
+#### 彻底清空所有 Rust 编译产物（释放 16 GB，下次编译需重新全量构建）：
+
+```
+cd src-tauri && cargo clean
+```
+
+#### 仅清理 Android 交叉编译产物，保留桌面端开发缓存（释放约 5.5 GB）：
+```
+rm -rf src-tauri/target/*-android*
+```
+
+#### 仅清理 release 包缓存（释放 1.6 GB，不影响日常 tauri dev 热启动）：
+
+```
+rm -rf src-tauri/target/release
+```
+
+
+
 ## 0. 打包前必查:版本对齐陷阱(最常见的坑)
 
 Tauri CLI 在每次 `tauri build` / `tauri android build` 前会校验:**npm 包与 Rust crate 必须同主/次版本**,否则直接报错退出:
@@ -223,6 +248,3 @@ systemProp.https.proxyPort=7890
 | macOS 下载后「已损坏,无法打开」 | 未签名产物被 Gatekeeper 拦:`xattr -cr <应用路径>` 或右键打开 |
 | 改了 `productName` 后找不到旧数据 | 正常:数据目录跟随 identifier/productName,老应用的数据不会自动迁移 |
 | 想出纯 H5(不套壳) | 直接 `bun run build`(vite build),产物 `dist/` 部署到任意静态服务器即可 |
-
-
-
