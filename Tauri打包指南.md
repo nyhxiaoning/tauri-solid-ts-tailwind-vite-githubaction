@@ -26,6 +26,25 @@ rm -rf src-tauri/target/release
 ```
 
 
+### 清理说明: debug包很大
+
+rm -rf src-tauri/target/debug
+#### 避免下次这么大,修改配置,不生成这么多
+
+进一步减小 Debug 体积（可选）： 如果平时不需要用 LLDB/GDB 做逐行源码断点调试，可以在Cargo.toml 的 [profile.dev] 下加上 debug = "line-tables-only" 或 debug = 0，能大幅压缩 deps/ 和 .a/.rlib 体积。
+
+增加一行配置: debug = 0
+
+#### 定期自动瘦身
+cargo install cargo-sweep
+cd src-tauri && cargo sweep -t 14
+
+这里14: 表示默认超过14天的旧哈希缓存,可以改小一些.
+
+
+
+平时定期自动瘦身（可选）： 如果不想每次全量重删，可以安装 cargo-sweep，定期清理超过 N 天未使用的旧哈希缓存：
+
 
 ## 0. 打包前必查:版本对齐陷阱(最常见的坑)
 

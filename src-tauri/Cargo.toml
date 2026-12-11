@@ -27,6 +27,8 @@ custom-protocol = ["tauri/custom-protocol"]
 
 [profile.dev]
 incremental = true
+debug = 0
+
 
 [profile.release]
 strip = true
